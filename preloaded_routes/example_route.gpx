@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="BikeAppMVP" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>San Ramon Test Loop</name>
+    <desc>Sample bike route for offline testing</desc>
+  </metadata>
+  <trk>
+    <name>San Ramon Loop</name>
+    <trkseg>
+      <trkpt lat="37.7800" lon="-121.9950"><ele>20</ele></trkpt>
+      <trkpt lat="37.7810" lon="-121.9935"><ele>22</ele></trkpt>
+      <trkpt lat="37.7825" lon="-121.9920"><ele>23</ele></trkpt>
+      <trkpt lat="37.7840" lon="-121.9910"><ele>25</ele></trkpt>
+      <trkpt lat="37.7850" lon="-121.9925"><ele>24</ele></trkpt>
+      <trkpt lat="37.7845" lon="-121.9945"><ele>23</ele></trkpt>
+      <trkpt lat="37.7830" lon="-121.9960"><ele>22</ele></trkpt>
+      <trkpt lat="37.7800" lon="-121.9950"><ele>20</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
