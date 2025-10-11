@@ -1,0 +1,286 @@
+{
+  "categories": [
+    {
+      "id": "brakes",
+      "name": "Brake Issues",
+      "icon": "fas fa-hand-paper",
+      "issues": [
+        {
+          "id": "brake_squeaking",
+          "title": "Brake Squeaking",
+          "description": "Brakes make squeaking or squealing noise when applied",
+          "difficulty": "Easy",
+          "time": "15-30 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Clean the brake pads",
+              "description": "Remove brake pads and clean them with rubbing alcohol",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Clean+Brake+Pads",
+              "tools": ["Allen wrench", "Rubbing alcohol", "Clean cloth"]
+            },
+            {
+              "step": 2,
+              "title": "Clean the rim surface",
+              "description": "Clean the rim braking surface with alcohol and fine sandpaper",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Clean+Rim+Surface",
+              "tools": ["Fine sandpaper", "Rubbing alcohol", "Clean cloth"]
+            },
+            {
+              "step": 3,
+              "title": "Adjust brake pad alignment",
+              "description": "Ensure brake pads are properly aligned with the rim",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Align+Brake+Pads",
+              "tools": ["Allen wrench"]
+            }
+          ]
+        },
+        {
+          "id": "brake_weak",
+          "title": "Weak Braking Power",
+          "description": "Brakes don't provide enough stopping power",
+          "difficulty": "Medium",
+          "time": "30-45 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Check brake pad wear",
+              "description": "Inspect brake pads for wear - replace if less than 3mm thick",
+              "image": "https://via.placeholder.com/300x200/F44336/white?text=Check+Pad+Wear",
+              "tools": ["Ruler or caliper"]
+            },
+            {
+              "step": 2,
+              "title": "Adjust brake cable tension",
+              "description": "Tighten brake cable using barrel adjuster or cable clamp",
+              "image": "https://via.placeholder.com/300x200/9C27B0/white?text=Adjust+Cable+Tension",
+              "tools": ["Allen wrench", "Cable cutters"]
+            },
+            {
+              "step": 3,
+              "title": "Center the brake calipers",
+              "description": "Adjust brake caliper position for even pad contact",
+              "image": "https://via.placeholder.com/300x200/607D8B/white?text=Center+Calipers",
+              "tools": ["Allen wrench"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gears",
+      "name": "Gear Problems",
+      "icon": "fas fa-cogs",
+      "issues": [
+        {
+          "id": "chain_skipping",
+          "title": "Chain Skipping",
+          "description": "Chain jumps or skips when pedaling",
+          "difficulty": "Medium",
+          "time": "20-40 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Check chain wear",
+              "description": "Use chain checker tool to measure chain stretch",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Check+Chain+Wear",
+              "tools": ["Chain checker", "Ruler"]
+            },
+            {
+              "step": 2,
+              "title": "Clean and lubricate chain",
+              "description": "Clean chain thoroughly and apply fresh lubricant",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Lubricate+Chain",
+              "tools": ["Chain cleaner", "Degreaser", "Chain lube", "Rag"]
+            },
+            {
+              "step": 3,
+              "title": "Adjust derailleur",
+              "description": "Fine-tune derailleur limit screws and cable tension",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Adjust+Derailleur",
+              "tools": ["Allen wrench", "Screwdriver"]
+            }
+          ]
+        },
+        {
+          "id": "shifting_problems",
+          "title": "Poor Shifting",
+          "description": "Gears don't shift smoothly or at all",
+          "difficulty": "Medium",
+          "time": "30-60 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Check cable tension",
+              "description": "Adjust barrel adjuster to fine-tune cable tension",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Check+Cable+Tension",
+              "tools": ["Barrel adjuster"]
+            },
+            {
+              "step": 2,
+              "title": "Clean and lubricate cables",
+              "description": "Remove cables, clean, and apply light lubricant",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Lubricate+Cables",
+              "tools": ["Cable lube", "Clean cloth"]
+            },
+            {
+              "step": 3,
+              "title": "Adjust derailleur limits",
+              "description": "Set high and low limit screws for proper shifting range",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Adjust+Limits",
+              "tools": ["Screwdriver", "Allen wrench"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tires",
+      "name": "Tire Issues",
+      "icon": "fas fa-circle",
+      "issues": [
+        {
+          "id": "flat_tire",
+          "title": "Flat Tire",
+          "description": "Tire is flat or losing air quickly",
+          "difficulty": "Easy",
+          "time": "15-30 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Remove the wheel",
+              "description": "Release brake and remove wheel from bike",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Remove+Wheel",
+              "tools": ["Allen wrench or quick release"]
+            },
+            {
+              "step": 2,
+              "title": "Remove tire and tube",
+              "description": "Use tire levers to remove tire and inner tube",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Remove+Tire",
+              "tools": ["Tire levers"]
+            },
+            {
+              "step": 3,
+              "title": "Find and patch the hole",
+              "description": "Locate puncture and apply patch or replace tube",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Patch+Tube",
+              "tools": ["Patch kit", "Sandpaper", "Glue"]
+            },
+            {
+              "step": 4,
+              "title": "Reinstall tire and wheel",
+              "description": "Carefully reinstall tube and tire, then wheel",
+              "image": "https://via.placeholder.com/300x200/9C27B0/white?text=Reinstall+Tire",
+              "tools": ["Tire levers"]
+            }
+          ]
+        },
+        {
+          "id": "tire_wear",
+          "title": "Excessive Tire Wear",
+          "description": "Tires are wearing out quickly or unevenly",
+          "difficulty": "Easy",
+          "time": "10-20 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Check tire pressure",
+              "description": "Ensure tires are inflated to recommended pressure",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Check+Pressure",
+              "tools": ["Pressure gauge", "Pump"]
+            },
+            {
+              "step": 2,
+              "title": "Inspect for damage",
+              "description": "Look for cuts, bulges, or embedded objects",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Inspect+Tire",
+              "tools": ["Good lighting", "Magnifying glass"]
+            },
+            {
+              "step": 3,
+              "title": "Replace if necessary",
+              "description": "Replace tire if tread is worn or damage is severe",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Replace+Tire",
+              "tools": ["New tire", "Tire levers"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "name": "Chain Issues",
+      "icon": "fas fa-link",
+      "issues": [
+        {
+          "id": "chain_noise",
+          "title": "Noisy Chain",
+          "description": "Chain makes grinding or clicking noises",
+          "difficulty": "Easy",
+          "time": "10-20 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Clean the chain",
+              "description": "Use degreaser and brush to clean chain thoroughly",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Clean+Chain",
+              "tools": ["Degreaser", "Chain brush", "Rag"]
+            },
+            {
+              "step": 2,
+              "title": "Apply lubricant",
+              "description": "Apply appropriate chain lubricant to each link",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Lubricate+Chain",
+              "tools": ["Chain lube", "Rag"]
+            },
+            {
+              "step": 3,
+              "title": "Wipe excess lube",
+              "description": "Remove excess lubricant to prevent dirt buildup",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Wipe+Excess",
+              "tools": ["Clean rag"]
+            }
+          ]
+        },
+        {
+          "id": "chain_rust",
+          "title": "Rusty Chain",
+          "description": "Chain has rust or corrosion",
+          "difficulty": "Medium",
+          "time": "30-45 minutes",
+          "steps": [
+            {
+              "step": 1,
+              "title": "Remove chain",
+              "description": "Use chain tool to remove chain from bike",
+              "image": "https://via.placeholder.com/300x200/4CAF50/white?text=Remove+Chain",
+              "tools": ["Chain tool", "Chain breaker"]
+            },
+            {
+              "step": 2,
+              "title": "Soak in rust remover",
+              "description": "Soak chain in rust remover or vinegar solution",
+              "image": "https://via.placeholder.com/300x200/2196F3/white?text=Soak+Chain",
+              "tools": ["Rust remover", "Container", "Brush"]
+            },
+            {
+              "step": 3,
+              "title": "Clean and lubricate",
+              "description": "Thoroughly clean and apply fresh lubricant",
+              "image": "https://via.placeholder.com/300x200/FF9800/white?text=Clean+Chain",
+              "tools": ["Degreaser", "Chain lube", "Rag"]
+            },
+            {
+              "step": 4,
+              "title": "Reinstall chain",
+              "description": "Reinstall chain using chain tool and master link",
+              "image": "https://via.placeholder.com/300x200/9C27B0/white?text=Reinstall+Chain",
+              "tools": ["Chain tool", "Master link"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+/* Ultra-minimal CSS - Maximum Bootstrap usage */
+
+/* Map container - only essential sizing */
+.map-container { height: 500px; }
+
+/* Simplified location pulse - single animation */
+.location-pulse {
+  width: 20px; height: 20px; background: #0d6efd; border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* Status colors - using Bootstrap color variables */
+.status-riding { background-color: #198754 !important; }
+.status-stopped { background-color: #dc3545 !important; }
+.status-loading { background-color: #ffc107 !important; color: #000 !important; }
+
+/* Responsive map heights */
+@media (max-width: 768px) { .map-container { height: 350px; } }
+@media (max-width: 576px) { .map-container { height: 300px; } }
+
+/* Difficulty badges - using Bootstrap color system */
+.difficulty-easy { background-color: #198754; }
+.difficulty-medium { background-color: #fd7e14; }
+.difficulty-hard { background-color: #dc3545; }

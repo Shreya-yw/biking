@@ -1,36 +1,41 @@
-const CACHE_NAME = 'bike-app-mvp-cache-v1';
-
-const STATIC_ASSETS = [
+const CACHE_NAME = 'bikeapp-cache-v1';
+const staticAssets = [
   '/',
   '/index.html',
-  '/style.css',
   '/app.js',
   '/manifest.json',
-  '/preloaded_routes/example_route.gpx',
-  '/preloaded_routes/lake_loop.gpx',
-  '/preloaded_routes/hill_climb.gpx',
-  '/tips/tips.json',
-  'https://unpkg.com/leaflet/dist/leaflet.css',
-  'https://unpkg.com/leaflet/dist/leaflet.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js'
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+  'https://cdn.jsdelivr.net/npm/localforage@1.9.0/dist/localforage.min.js',
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css',
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js',
+  '/preloaded_routes/ironhorse.gpx',
+  '/preloaded_routes/gumbolimbo.gpx',
+  '/preloaded_routes/laddercanyon.gpx',
+  '/preloaded_routes/middleteton.gpx'
 ];
-
-self.addEventListener('install', event => {
+// Install event: triggered when the service worker is first installed.
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => {
+        cache.addAll(staticAssets).then
+    })
   );
 });
 
-self.addEventListener('activate', event => {
+// Activate event: triggered when the service worker becomes active.
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-    ))
+    caches.keys().then((cacheNames) => {
+        Promise.all(key.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
+    })
   );
 });
 
-self.addEventListener('fetch', event => {
+// Fetch event: intercepts network requests.
+self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
+
 
   // Dynamic caching for map tiles
   if (url.hostname.includes('tile.openstreetmap.org')) {
@@ -47,8 +52,8 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+
   event.respondWith(
     caches.match(event.request).then(resp => resp || fetch(event.request))
   );
 });
-

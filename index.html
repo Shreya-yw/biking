@@ -2,47 +2,272 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Bangalore Bike Tracker MVP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <title>Biking App</title>
+  <link rel="shortcut icon" type="image/x-icon" href="compassicon.png">
 
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-  <link rel="manifest" href="manifest.json"/>
-  <link rel="stylesheet" href="style.css"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>Bangalore Bike Tracker (Offline MVP)</h1>
-
-  <!-- Route selector -->
-  <label for="routeSelect">Choose a route:</label>
-  <select id="routeSelect" class="form-select">
-    <option value="">--Select a route--</option>
-    <option value="/preloaded_routes/example_route.gpx">Bangalore Loop</option>
-    <option value="/preloaded_routes/lake_loop.gpx">Lake Trail</option>
-    <option value="/preloaded_routes/hill_climb.gpx">Hill Climb</option>
-  </select>
-  <button id="loadRoute" class="btn btn-primary">Load Route</button>
-
-  <!-- Tips panel -->
-  <h2>Bike Tips</h2>
-  <ul id="tipsList"></ul>
 
   <!-- Map -->
-  <div id="map" style="height: 500px;"></div>
+  <div id="map"></div>
 
-  <!-- Controls -->
-  <button id="startRide" class="btn btn-primary">Start Ride</button>
-  <button id="stopRide" class="btn btn-primary">Stop Ride</button>
-  <button id="showHistory" class="btn btn-primary">Show Ride History</button>
+  <!-- Main Controls -->
+  <div class="card shadow control-card">
+    <div class="card-body text-center py-2">
+      <h6 class="card-title mb-2">Biking Tracker</h6>
+      <div class="d-flex justify-content-between gap-2 align-items-center">
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <!-- Leaflet-GPX -->
+  <!-- Group 1: Start + Stop (icon-only for compactness) -->
+  <div class="btn-group btn-group-sm flex-fill" role="group" aria-label="Start and stop tracking">
+    <button class="btn btn-success" id="start" aria-label="Start tracking" title="Start">
+      <!-- Play icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M11.596 8.697l-6.363 3.692A.5.5 0 0 1 4 12.999V3.001a.5.5 0 0 1 .733-.441l6.363 3.692a.5.5 0 0 1 0 .874z"/>
+      </svg>
+    </button>
+    <button class="btn btn-danger" id="stop" aria-label="Stop tracking" title="Stop">
+      <!-- Stop icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-stop-fill" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M5.5 3.5A1.5 1.5 0 0 0 4 5v6a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 12 11V5a1.5 1.5 0 0 0-1.5-1.5h-5z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Group 2: History + Fetch (smaller buttons) -->
+    <div class="dropdown">
+      <button class="btn btn-info btn-sm text-white dropdown-toggle" id="history" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Route history">
+        <!-- history icon + small label -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8.515 2.019a.5.5 0 0 0-.47.324 6.002 6.002 0 1 0 6.137 6.138.5.5 0 0 0-.823-.474 5.002 5.002 0 1 1-5.113-5.113.5.5 0 0 0-.324-.47zm.485 3.481a.5.5 0 0 0-1 0v2.5c0 .138.112.25.25.25h2.25a.5.5 0 0 0 0-1H8.999V5.5z"/>
+        </svg>
+      </button>
+      <ul class="dropdown-menu" id="routeList" aria-labelledby="history"
+          style="max-height: 250px; overflow-y: auto;">
+        <!-- Routes injected dynamically -->
+      </ul>
+    </div>
+    <button class="btn btn-primary btn-sm" id="fetchBtn" title="Fetch route">Fetch Route</button>
+
+
+</div>
+
+    </div>
+  </div>
+
+  <!-- Fetch Route Modal-like Card -->
+  <div class="card shadow" id="fetchRouteCard">
+    <div class="card-body text-center">
+      <h5 class="card-title mb-3">Fetch Preloaded Routes</h5>
+      <div class="mb-3">
+        <label class="form-label" for="routeSelect">Select a Route:</label>
+        <select id="routeSelect" class="form-select">
+          <option value="" selected disabled>Choose a route</option>
+          <option value="/preloaded_routes/gumbolimbo.gpx">Route 1: Gumbo Limbo</option>
+
+          <option value="/preloaded_routes/ironhorse.gpx">Route 2: Iron Horse Trail</option>
+
+          <option value="/preloaded_routes/laddercanyon.gpx">Route 3: Ladder Canyon</option>
+
+          <option value="/preloaded_routes/middleteton.gpx">Route 4: Middle Teton</option>
+          <!-- Add more preloaded GPX routes here -->
+        </select>
+      </div>
+      <button class="btn btn-primary mt-2" id="loadRoute">Load Route</button>
+      <button class="btn btn-secondary mt-2" id="cancelFetch">Cancel</button>
+    </div>
+  </div>
+
+  <div class="Navbar sticky-bottom bg-light">
+    <nav class="nav nav-pills flex-column flex-sm-row">
+  <a class="flex-sm-fill text-sm-center nav-link active" aria-current="page" href="#">Ride Map</a>
+      <a class="flex-sm-fill text-sm-center nav-link" href="bikerepair.html">Bike Repair</a>
+      <a class="flex-sm-fill text-sm-center nav-link" href="safety.html">Safety</a>
+      <a class="flex-sm-fill text-sm-center nav-link" href="settings.html">Settings</a>
+      <a class="flex-sm-fill text-sm-center nav-link" href="#" id="profileNav">Profile</a>
+    </nav>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/localforage@1.9.0/dist/localforage.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.5.0/gpx.min.js"></script>
-  <!-- LocalForage for offline storage -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
-  <!-- App JS -->
-  <script src="app.js"></script>
+  
+  <!-- CycleSavvy Modules -->
+  <script src="js/utils.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/map-manager.js"></script>
+  <script src="js/ride-tracker.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Supabase auth UI -->
+  <div class="position-fixed top-50 start-50 translate-middle" id="authCard" style="z-index:3500; display:none; width:320px;">
+    <div class="card shadow">
+      <div class="card-body">
+        <h5 class="card-title">Account</h5>
+        <div id="authForms">
+          <div id="authError" class="alert alert-danger d-none" role="alert"></div>
+
+          <div id="signupForm">
+            <div class="mb-2">
+              <label class="form-label">Email</label>
+              <input type="email" id="signupEmail" class="form-control" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Password</label>
+              <input type="password" id="signupPassword" class="form-control" />
+            </div>
+            <button class="btn btn-primary w-100 mb-2" id="signupBtn">Sign up</button>
+            <div class="text-center"><a href="#" id="showLogin">Already have an account? Log in</a></div>
+          </div>
+
+          <div id="loginForm" style="display:none;">
+            <div class="mb-2">
+              <label class="form-label">Email</label>
+              <input type="email" id="loginEmail" class="form-control" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Password</label>
+              <input type="password" id="loginPassword" class="form-control" />
+            </div>
+            <button class="btn btn-success w-100 mb-2" id="loginBtn">Log in</button>
+            <div class="text-center"><a href="#" id="showSignup">Don't have an account? Sign up</a></div>
+          </div>
+        </div>
+        <button class="btn btn-secondary mt-2 w-100" id="closeAuth">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="openAuthBtn" class="btn btn-outline-secondary position-fixed" style="z-index:3400; bottom:90px; right:12px;">Account</button>
+
+  <!-- Profile / Settings Card -->
+  <div class="position-fixed top-50 start-50 translate-middle" id="profileCard" style="z-index:3500; display:none; width:360px;">
+    <div class="card shadow">
+      <div class="card-body">
+        <h5 class="card-title">Profile</h5>
+        <div id="profileMessage" class="alert alert-info d-none"></div>
+
+        <div class="mb-2">
+          <label class="form-label">Email</label>
+          <div id="profileEmail" class="form-control-plaintext">Not signed in</div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Weight</label>
+          <div class="input-group">
+            <input type="number" id="weightInput" class="form-control" placeholder="e.g. 70" />
+            <select id="weightUnit" class="form-select" style="max-width:110px;">
+              <option value="kg">kg</option>
+              <option value="lb">lb</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Goal</label>
+          <select id="goalType" class="form-select mb-2">
+            <option value="none">None</option>
+            <option value="time">Time (minutes)</option>
+            <option value="distance">Distance (meters)</option>
+            <option value="calories">Calories</option>
+          </select>
+          <input type="number" id="goalValue" class="form-control" placeholder="Target value" />
+        </div>
+
+        <div class="mb-2 form-check">
+          <input class="form-check-input" type="checkbox" id="showPreloaded" checked>
+          <label class="form-check-label" for="showPreloaded">Show preloaded routes in selector</label>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Upload GPX Route</label>
+          <input type="file" id="uploadRouteInput" accept=".gpx" class="form-control" />
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-fill" id="saveProfileBtn">Save Profile</button>
+          <button class="btn btn-outline-danger" id="signOutBtn">Sign out</button>
+        </div>
+
+        <hr />
+        <h6>Saved Routes</h6>
+        <div id="userRoutesList" style="max-height:120px; overflow:auto;"></div>
+
+        <hr />
+        <h6>Leaderboard (Top 5)</h6>
+        <div id="leaderboardList"></div>
+
+        <button class="btn btn-secondary mt-2 w-100" id="closeProfile">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const settings = JSON.parse(localStorage.getItem("cycleSavvySettings")) || {};
+
+      function applyDarkMode(enable, animate = false) {
+        if (animate) {
+          document.body.classList.add('theme-transition');
+          setTimeout(() => document.body.classList.remove('theme-transition'), 600);
+        }
+        const navbar = document.querySelector('.Navbar');
+        if (enable) {
+          document.body.classList.add('bg-dark', 'text-light');
+          if (navbar) {
+            navbar.classList.remove('bg-light');
+            navbar.classList.add('bg-dark');
+            navbar.querySelectorAll('.nav-link').forEach(link => link.classList.add('text-light'));
+          }
+        } else {
+          document.body.classList.remove('bg-dark', 'text-light');
+          if (navbar) {
+            navbar.classList.remove('bg-dark');
+            navbar.classList.add('bg-light');
+            navbar.querySelectorAll('.nav-link').forEach(link => link.classList.remove('text-light'));
+          }
+        }
+      }
+
+      // If settings request animation (toggle triggered on settings page), animate on load
+      const animateNext = (function () {
+        try {
+          const val = sessionStorage.getItem('themeAnimate');
+          if (val === '1') { sessionStorage.removeItem('themeAnimate'); return true; }
+        } catch (e) {}
+        return false;
+      })();
+
+      applyDarkMode(!!settings.darkMode, animateNext);
+      // Apply saved font size across the app if present
+      if (settings && settings.fontSize) {
+        try { document.documentElement.style.setProperty('--app-font-size', settings.fontSize + 'px'); } catch (e) {}
+      }
+    })();
+  </script>
+
+  
+<!-- Toast Container -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 3000">
+  <div id="toastBox" class="toast align-items-center text-bg-primary border-0 fade" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMessage">
+        <!-- Message will go here -->
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </html>
